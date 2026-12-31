@@ -17,5 +17,5 @@ Shorts
 - Water at 400 degrees that never boils
 - Why deep-sea fish look normal until you bring them up
 - We have seen less than 0.001 percent of the deep sea floor
-On hold: Short 002, the Gabr scuba record (disputed, see meetings/2026-12-31-2.md)
+On hold: Short 002, the Gabr scuba record (disputed, see meetings/2026-12-31b.md)
 Parked until 10,000 subscribers: caves
