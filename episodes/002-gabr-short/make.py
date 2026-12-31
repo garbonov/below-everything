@@ -32,7 +32,7 @@ def draw(c,t):
         yy=1000+(m-d)*13
         if -50<yy<H+50:c.drawRoundRect(skia.Rect(690,yy-5,710,yy+5),4,4,P(Y));f=skia.Font(TFM,30);c.drawString(f'{m} m',726,yy+10,f,P(SOFT,.8))
     yy=1000+(332.35-d)*13
-    if yy<H:c.drawRoundRect(skia.Rect(622,yy+176,778,yy+250),14,14,P(RED));tx(c,'332 m',700,yy+227,42,al=.5)
+    if yy<H:c.drawRoundRect(skia.Rect(622,yy+176,778,yy+250),14,14,P(RED,1-zoom));tx(c,'332 m',700,yy+227,42,WHITE,1-zoom,al=.5)
     glow(c,560,1000,420,0xFF9ED8FF,.2+.1*li);diver(c,560,1000,1.75,0xFF0B1A25,t)
     a=ramp(t,s[2]+.6,2)*(1-ease((t-s[3]-.6)/1));b2=ramp(t,L[3][0]+.5,1.2)*(1-ease((t-s[3]-.8)/1))
     for i in range(46):
