@@ -32,7 +32,7 @@ def draw(c,t):
         yy=1000+(m-d)*13
         if -50<yy<H+50:c.drawRoundRect(skia.Rect(690,yy-5,710,yy+5),4,4,P(Y));f=skia.Font(TFM,30);c.drawString(f'{m} m',726,yy+10,f,P(SOFT,.8))
     yy=1000+(332.35-d)*13
-    if yy<H:c.drawRoundRect(skia.Rect(622,yy+176,778,yy+250),14,14,P(RED,1-zoom));tx(c,'332 m',700,yy+227,42,WHITE,1-zoom,al=.5)
+    la=(1-zoom)*(1-ease((yy-1040)/50));c.drawRoundRect(skia.Rect(622,yy+176,778,yy+250),14,14,P(RED,la));tx(c,'332 m',700,yy+227,42,WHITE,la,al=.5)
     glow(c,560,1000,420,0xFF9ED8FF,.2+.1*li);diver(c,560,1000,1.75,0xFF0B1A25,t)
     a=ramp(t,s[2]+.6,2)*(1-ease((t-s[3]-.6)/1));b2=ramp(t,L[3][0]+.5,1.2)*(1-ease((t-s[3]-.8)/1))
     for i in range(46):
@@ -40,16 +40,17 @@ def draw(c,t):
         if k>0:c.drawCircle(x+w,yy-b2*((t*46+i*31)%130),sz,P(0xFFFFE27A,.9*k) if b2<.5 else P(WHITE,.85*k,3))
     c.restore()
     c.drawRect(skia.Rect(0,0,W,H),P(0xFF010814,.62*ease((clock(t)-480)/250)*(t>s[3])*(1-fin*.55)))
-    h=clock(t);v=f'{int(h)} min' if h<60 else f'{int(h//60)} h {int(h%60):02d} min';a=ramp(t,.1)*(1-zoom)*(1-fin)
-    tx(c,f'{int(round(d))} m',500,330,150,WHITE,ramp(t,.05)*(1-fin),al=.5);tx(c,v,500,424,64,Y,a,al=.5)
-    a=ramp(t,3.0)*(1-ease((t-s[1]+.2)/.4))
-    tx(c,'almost 15 hours',500,560,76,Y,a,al=.5)
+    h=clock(t);v=f'{int(h)} min' if h<60 else f'{int(h//60)} h {int(h%60):02d} min'
+    k=ease((t-s[1])/.25);o=1-ease((t-s[1]+.35)/.3) # hook: the contradiction is on screen from frame 0, then the live counter takes over
+    if o>0:
+        tx(c,'12 min down',500,370,140,WHITE,o,al=.5);tx(c,'almost 15 h up',500,510,116,Y,o,al=.5);tx(c,f'{int(round(d))} m   {v}',500,600,50,SOFT,o,TFM,.5)
+    a=k*(1-zoom)*(1-fin);tx(c,f'{int(round(d))} m',500,330,150,WHITE,k*(1-fin),al=.5);tx(c,v,500,424,64,Y,a,al=.5)
     a=ramp(t,s[1]+2.6)*(1-ease((t-s[2]+.2)/.4));tx(c,'Ahmed Gabr',500,560,72,CY,a,al=.5);tx(c,'Red Sea, September 2014',500,614,40,SOFT,a,TFM,.5)
     if fin>0:
         c.drawRoundRect(skia.Rect(150,470,150+17*fin,540),8,8,P(CY));tx(c,'down: 12 min',190,522,48,CY,fin);k=ease((t-s[4]-.7)/1.6);c.drawRoundRect(skia.Rect(150,590,150+720*k+3,660),8,8,P(Y));tx(c,'up: almost 15 h',150,734,48,Y,ramp(t,s[4]+1))
     for q in reversed(L):
         if t>=q[0]:cap(c,q,t);break
     tx(c,'Source: Guinness World Records',500,1500,32,SOFT,ramp(t,s[4]+.8),TFM,.5)
-if sys.argv[1]=='still':sheet(draw,[1.5,4.6,s[1]+3.5,s[1]+6,L[2][0]+2.4,L[3][0]+1.5,L[3][0]+4.5,s[3]+1.5,s[3]+4,L[5][0]+1,s[4]+1,T-.6],W,H,'sheet.png',6,330)
+if sys.argv[1]=='still':sheet(draw,[0,1.5,4.6,s[1],s[1]+3.5,s[1]+6,L[2][0]+2.4,L[3][0]+1.5,L[3][0]+4.5,s[3]+1.5,s[3]+4,L[5][0]+1,s[4]+1,T-.6],W,H,'sheet.png',6,330)
 else:render(draw,T,W,H,'a.wav','video.mp4',crf=21)
 print(T)
