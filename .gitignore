@@ -1,0 +1,6 @@
+.voice/
+__pycache__/
+*.wav
+_p*.mp4
+*.mp4
+sheet*.png
