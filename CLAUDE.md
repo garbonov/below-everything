@@ -7,16 +7,20 @@ Metricool: blogId 9464063, timezone Asia/Jakarta, network youtube only.
 ## Run plan
 Work out today's weekday in Asia/Jakarta, then read `log.json` and `topics.md`. Never repeat a topic, title or opening line.
 - Tuesday and Friday: one long video (6 to 10 minutes).
-- Sunday: read the last 28 days of YouTube numbers in Metricool, add 3 short lines to `learnings.md` (what held viewers, what did not, what to change), reorder `topics.md`, then make two Shorts, each on a different angle.
+- Sunday: read the last 28 days of YouTube numbers in Metricool, apply `audit.md`, add 3 short lines to `learnings.md` (what held viewers, what did not, what to change), reorder `topics.md`, then make two Shorts, each on a different angle.
 - Every run starts with step 0 below.
 Limit: the free Metricool plan publishes at most 20 posts per calendar month. Count this month's entries in `log.json` first and never go past 19.
 If a run cannot finish both videos well, publish one good one. Quality beats count.
+
+## Who does what
+Claude researches, writes, draws, renders, schedules and measures. Gemini is the second opinion on topics, scripts, thumbnails and audits, reached only through the owner's browser in the weekly meeting. Production never waits for Gemini. Gemini's facts are claims to check, not sources. Decisions of each meeting are in `meetings/`; read the newest one before every run. Follow `audit.md` for every performance decision.
 
 ## Steps
 0. Call `getScheduledPosts` for the last 7 days and the next 7 days. If a post has status ERROR, fix it first: for a "Quota exceeded" error, move it with `updateScheduledPost` to 15:20 Asia/Jakarta on the next free day (YouTube's daily quota resets at midnight Pacific, which is 15:00 Asia/Jakarta in winter and 14:00 in US summer time). Record published URLs in `log.json`.
 1. `sh engine/setup.sh`
 2. Pick the topic. Search the web and confirm EVERY number, name and date in the script with a primary or strong source (NOAA, WHOI, journals, Guinness, navy archives, museums). Drop what cannot be confirmed. Watch derived claims: check depth order, arithmetic, day or night.
 3. Write the script: one question carries the whole video. Hook in the first sentence. Short spoken sentences. Spell out numbers as words. No filler, no "in this video".
+   Then save `facts.md` in the episode folder: every claim with its source URL. Reread the finished script against it line by line, as a critic who did not write it, BEFORE rendering.
 4. Make `episodes/NNN-slug/make.py` using `engine/draw.py` and `engine/voice.py` (002 is the vertical example, 001 the long example; 001 is standalone history, use `voice.build` and `draw.render` for new ones). Long: 1920x1080. Short: 1080x1920, 25 to 50 seconds, keep x under 930 and y between 250 and 1500 free of overlaps.
 5. Each episode gets its OWN visual idea: new framing, new objects, new structure. Do not reskin an earlier episode. YouTube refuses to monetise templated mass production.
 6. Draw a still sheet with at least one frame per sentence and LOOK at it. Fix overlaps, empty scenes, wrong facts in pictures. Then render once. Check duration, sound, first and last frame.
