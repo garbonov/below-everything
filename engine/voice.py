@@ -13,12 +13,12 @@ def say(text,voice='am_michael',speed=.97):
 def save(p,x):
     w=wave.open(p,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes())
 def build(scenes,wav,lead=.35,gap=.5,scene_gap=1.2,tail=1.0,dark=(0,1),hits=(),speed=.97):
-    """scenes=[[sentence,...],...] -> writes wav, returns (T,[{t,e,L:[(start,end,text)]}]). dark: how dark the drone is at start and end (0-1)."""
+    """scenes=[[sentence,...],...]; a sentence may be (text,pause_after,speed) to vary the pace -> writes wav, returns (T,[{t,e,L:[(start,end,text)]}]). dark: how dark the drone is at start and end (0-1)."""
     t=lead;o=[];S=[]
     for ls in scenes:
         q=dict(t=t,L=[])
         for i,s in enumerate(ls):
-            x=say(s,speed=speed);o.append((t,x));q['L'].append((round(t,3),round(t+len(x)/SR,3),s));t+=len(x)/SR+(gap if i<len(ls)-1 else 0)
+            s,g,v=(s,gap,speed) if isinstance(s,str) else s;x=say(s,speed=v);o.append((t,x));q['L'].append((round(t,3),round(t+len(x)/SR,3),s));t+=len(x)/SR+(g if i<len(ls)-1 else 0)
         q['e']=t;S.append(q);t+=scene_gap
     T=round((t-scene_gap+tail)*30)/30;n=int(T*SR);v=np.zeros(n+SR);tt=np.arange(n)/SR;b=np.zeros(n);d=np.linspace(dark[0],dark[1],n);rg=np.random.default_rng(4)
     for a,x in o:i=int(a*SR);v[i:i+len(x)]+=x[:len(v)-i]
