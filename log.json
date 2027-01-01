@@ -1,5 +1,6 @@
 [
  {"ep":"001","type":"video","title":"What You'd See Sinking to the Bottom of the Ocean","url":"https://youtu.be/WSz9osjhQ4Y","published":"2026-12-31"},
  {"ep":"001s","type":"short","title":"Sinking to the bottom of the ocean","url":"https://youtube.com/shorts/0TYU72UeO6o","published":"2026-12-31"},
- {"ep":"002","type":"short","title":"12 minutes down. Almost 15 hours back up.","metricool":495515535,"status":"ON HOLD, draft in Metricool: record is disputed, do not reschedule as is, see meetings/2026-12-31b.md"}
+ {"ep":"002","type":"short","title":"12 minutes down. Almost 15 hours back up.","metricool":495515535,"status":"ON HOLD, draft in Metricool: record is disputed, do not reschedule as is, see meetings/2026-12-31b.md"},
+ {"ep":"003","type":"video","title":"What the Titanic Is Turning Into","metricool":497247749,"uuid":"-1707343153343085738","scheduled":"2027-01-02T15:20 Asia/Jakarta","status":"SCHEDULED, add the YouTube url once it is live"}
 ]
